@@ -1,8 +1,8 @@
 {
-  "session": "evening",
-  "started_at": "2026-12-01T04:49:33.278454+09:00",
-  "completed_at": "2026-12-01T04:53:51.535333+09:00",
-  "complete": true,
+  "session": "morning",
+  "started_at": "2026-12-01T21:05:09.871111+09:00",
+  "completed_at": "2026-12-01T21:09:26.721778+09:00",
+  "complete": false,
   "expected": {
     "portfolio": [
       "4596",
@@ -29,20 +29,14 @@
     "2410",
     "4583"
   ],
-  "top5": [
-    "6538",
-    "2353",
-    "7844",
-    "3679",
-    "4765"
+  "top5": [],
+  "issues": [
+    {
+      "stage": "V3",
+      "status": "system_error",
+      "reason": "RuntimeError"
+    }
   ],
-  "issues": [],
-  "edinet_counts": {
-    "ok": 43,
-    "no_recent_filing": 7
-  },
-  "crosscheck_counts": {
-    "not_comparable": 218,
-    "unavailable": 40
-  }
+  "edinet_counts": {},
+  "crosscheck_counts": {}
 }
