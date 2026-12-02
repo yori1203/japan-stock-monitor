@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:48:55.984209+00:00",
+  "generated_at": "2026-12-02T03:46:57.969693+00:00",
   "holdings": [
     {
       "code": "6740",
@@ -89,7 +89,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 43.38,
+      "ranking_equivalent_score": 43.37,
       "available_components": [
         "financial",
         "technical",
@@ -147,15 +147,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:23.365526+09:00",
           "newest": "2026-09-07T11:46:23.365526+09:00",
-          "reason": "最古データは85.8日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは85.8日前（許容7日）"
+          "reason": "最古データは86.0日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは86.0日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2026-03-31T00:00:00+09:00",
           "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは246.3日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは246.3日前（許容180日）"
+          "reason": "最古データは246.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは246.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -262,7 +262,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 52.28,
+      "ranking_equivalent_score": 52.27,
       "available_components": [
         "financial",
         "technical",
@@ -321,15 +321,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:34.020616+09:00",
           "newest": "2026-09-07T11:46:34.020616+09:00",
-          "reason": "最古データは85.8日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは85.8日前（許容7日）"
+          "reason": "最古データは86.0日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは86.0日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは336.3日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは336.3日前（許容180日）"
+          "reason": "最古データは336.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは336.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -435,7 +435,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 52.41,
+      "ranking_equivalent_score": 52.4,
       "available_components": [
         "financial",
         "technical",
@@ -493,15 +493,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:43.920526+09:00",
           "newest": "2026-09-07T11:46:43.920526+09:00",
-          "reason": "最古データは85.8日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは85.8日前（許容7日）"
+          "reason": "最古データは86.0日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは86.0日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは336.3日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは336.3日前（許容180日）"
+          "reason": "最古データは336.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは336.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -607,7 +607,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 54.12,
+      "ranking_equivalent_score": 54.11,
       "available_components": [
         "financial",
         "technical",
@@ -665,15 +665,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:53.696321+09:00",
           "newest": "2026-09-07T11:46:53.696321+09:00",
-          "reason": "最古データは85.8日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは85.8日前（許容7日）"
+          "reason": "最古データは86.0日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは86.0日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは336.3日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは336.3日前（許容180日）"
+          "reason": "最古データは336.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは336.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -817,7 +817,7 @@
         "event": null
       },
       "available_weight": 50,
-      "ranking_equivalent_score": 47.92,
+      "ranking_equivalent_score": 47.91,
       "available_components": [
         "financial",
         "momentum",
@@ -870,15 +870,15 @@
           "status": "acceptable",
           "oldest": "2026-11-27T17:09:33.630081+00:00",
           "newest": "2026-11-27T17:09:33.630081+00:00",
-          "reason": "最古データは4.2日前（許容7日）",
+          "reason": "最古データは4.4日前（許容7日）",
           "warning": "なし"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは336.3日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは336.3日前（許容180日）"
+          "reason": "最古データは336.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは336.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
