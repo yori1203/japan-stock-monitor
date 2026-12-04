@@ -2,14 +2,14 @@
   "version": 1,
   "mode": "full",
   "input_hash": "38823adb103f687ab439fce14077bc84cc41c6a84974a5161f60e8ec99092569",
-  "started_at": "2026-12-04T11:38:42.467977+00:00",
+  "started_at": "2026-12-04T15:31:03.057037+00:00",
   "status": "failed",
   "warnings": [],
   "stages": {
     "universe": {
       "status": "cached",
-      "started_at": "2026-12-04T11:38:42.491996+00:00",
-      "completed_at": "2026-12-04T11:38:42.608118+00:00",
+      "started_at": "2026-12-04T15:31:03.096907+00:00",
+      "completed_at": "2026-12-04T15:31:03.150718+00:00",
       "input_count": 4450,
       "success_count": 4450,
       "failure_count": 0,
@@ -18,22 +18,22 @@
     },
     "preselection": {
       "status": "partial",
-      "started_at": "2026-12-04T11:38:42.616608+00:00",
-      "completed_at": "2026-12-04T11:42:08.731131+00:00",
+      "started_at": "2026-12-04T15:31:03.161522+00:00",
+      "completed_at": "2026-12-04T15:33:45.934815+00:00",
       "input_count": 3696,
       "success_count": 400,
-      "failure_count": 2201,
-      "cache_hits": 1491,
-      "output_hash": "bc36dc7c1419ddae99096f51e467541df8104ecc380454f38cc4fd10b6775989"
+      "failure_count": 654,
+      "cache_hits": 1493,
+      "output_hash": "0ae9399e5131c614159a4c11c03affd3590f9b9711221b2308c0b73577712baa"
     },
     "financial": {
       "status": "failed",
-      "started_at": "2026-12-04T11:42:08.756864+00:00",
+      "started_at": "2026-12-04T15:33:45.966182+00:00",
       "completed_at": null,
       "input_count": 400,
-      "success_count": 45,
+      "success_count": 43,
       "failure_count": 1,
-      "cache_hits": 45,
+      "cache_hits": 43,
       "error": "RuntimeError"
     },
     "edinet": {
@@ -82,5 +82,5 @@
       "cache_hits": 0
     }
   },
-  "elapsed_seconds": 19.767
+  "elapsed_seconds": 6.747
 }
