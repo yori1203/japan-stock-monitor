@@ -1,7 +1,7 @@
 {
-  "session": "evening",
-  "started_at": "2026-12-05T00:31:01.052687+09:00",
-  "completed_at": "2026-12-05T00:33:49.590731+09:00",
+  "session": "morning",
+  "started_at": "2026-12-07T13:29:24.787072+09:00",
+  "completed_at": "2026-12-07T13:31:19.724078+09:00",
   "complete": false,
   "expected": {
     "portfolio": [
