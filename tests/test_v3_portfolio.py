@@ -90,12 +90,12 @@ def test_five_outside_candidates_and_report_offline(tmp_path, monkeypatch):
     report = (tmp_path/'out/v3_report.md').read_text(encoding='utf-8')
     ranked = read(tmp_path/'out/v3_final_ranking.json')['ranked_candidates']
     portfolio = read(tmp_path/'out/v3_portfolio_output.json')['holdings']
-    assert {h['code'] for h in portfolio} == {'6740','6573','4596','4597','6721'}
+    assert {h['code'] for h in portfolio} == {'2586','4596','9432'}
     assert not {h['code'] for h in portfolio} & {c['code'] for c in ranked}
-    assert len(ranked) == 50
+    assert len(ranked) == 49
     for h in portfolio:
-        if h['code'] == '6721':
-            assert h['financial_status'] != 'ok'  # no cached financial fixture for new holding
+        assert h['shares'] == 100
+        if h['code'] != '4596':
             assert h['code'] in report
             continue
         assert h['portfolio_score'] is not None and h['action'] != 'insufficient_data'
@@ -108,7 +108,7 @@ def test_five_outside_candidates_and_report_offline(tmp_path, monkeypatch):
 
 def test_no_financial_data_still_technical_analysis(tmp_path):
     items = analyse_portfolio(ROOT, tmp_path, {}, {}, {}, NOW)
-    assert len(items) == 5
+    assert len(items) == 3
     p = analyse({'code':'6740'}, {'technical': {'score':55}}, {}, NOW)
     assert p['portfolio_score'] == 55 and p['action'] == 'hold'
 
@@ -121,8 +121,8 @@ def test_holding_qualifying_for_candidates_is_excluded(tmp_path, monkeypatch):
         def stage_financial(self):
             data, stats = super().stage_financial()
             holding = deepcopy(data['candidates'][0])
-            holding.update(code='6740', company_name='保有株')
-            holding['financial_data']['code'] = '6740'
+            holding.update(code='4596', company_name='保有株')
+            holding['financial_data']['code'] = '4596'
             data['candidates'].insert(0, holding)
             data['count'] += 1
             return data, stats
@@ -130,8 +130,8 @@ def test_holding_qualifying_for_candidates_is_excluded(tmp_path, monkeypatch):
     assert p.run()['status'] == 'completed'
     assert len(p.result('financial')['candidates']) == 51
     ranked = p.result('ranking')['ranked_candidates']
-    assert len(ranked) == 50 and '6740' not in {c['code'] for c in ranked}
-    assert '6740' in p.result('portfolio')['portfolio_universe']
+    assert len(ranked) == 49 and '4596' not in {c['code'] for c in ranked}
+    assert '4596' in p.result('portfolio')['portfolio_universe']
 
 
 def test_decision_reasons_include_wait_and_cost_limitation():

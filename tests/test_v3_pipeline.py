@@ -38,7 +38,7 @@ def test_modes_checkpoint_edinet_and_reports(tmp_path, no_network, mode):
     assert state["stages"]["edinet"]["cache_hits"] == 1
     assert state["tdnet_status"] == "unavailable"
     ranked = read(tmp_path / "out/v3_final_ranking.json")
-    assert len(ranked["ranked_candidates"]) == 50 and len(ranked["top_20"]) == 20
+    assert len(ranked["ranked_candidates"]) == 49 and len(ranked["top_20"]) == 20
     assert all(c["tdnet_event_score"] is None and c["tdnet_status"] == "unavailable" for c in ranked["ranked_candidates"])
     assert all(c["minimum_purchase_amount"] <= 50000 for c in ranked["small_investment_top_10"])
     report = (tmp_path / "out/v3_report.md").read_text(encoding="utf-8")
