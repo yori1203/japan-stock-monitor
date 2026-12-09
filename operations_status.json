@@ -1,8 +1,8 @@
 {
   "session": "noon",
-  "started_at": "2026-12-09T23:18:08.207391+09:00",
-  "completed_at": "2026-12-09T23:27:55.414802+09:00",
-  "complete": false,
+  "started_at": "2026-12-09T23:34:03.006219+09:00",
+  "completed_at": "2026-12-09T23:39:23.269718+09:00",
+  "complete": true,
   "expected": {
     "portfolio": [
       "4596",
@@ -36,26 +36,13 @@
     "3679",
     "5955"
   ],
-  "issues": [
-    {
-      "stage": "preselection",
-      "status": "system_error",
-      "reason": "acquisition_failure",
-      "count": 303
-    },
-    {
-      "stage": "financial",
-      "status": "system_error",
-      "reason": "acquisition_failure",
-      "count": 44
-    }
-  ],
+  "issues": [],
   "edinet_counts": {
-    "ok": 45,
-    "no_recent_filing": 5
+    "ok": 46,
+    "no_recent_filing": 4
   },
   "crosscheck_counts": {
-    "not_comparable": 228,
-    "unavailable": 42
+    "not_comparable": 233,
+    "unavailable": 43
   }
 }

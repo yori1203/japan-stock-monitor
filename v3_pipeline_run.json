@@ -2,7 +2,7 @@
   "version": 1,
   "mode": "full",
   "input_hash": "38823adb103f687ab439fce14077bc84cc41c6a84974a5161f60e8ec99092569",
-  "started_at": "2026-12-09T14:18:09.601667+00:00",
+  "started_at": "2026-12-09T14:34:04.672941+00:00",
   "status": "completed",
   "warnings": [
     "TDnet公開情報の自動取得・保存に必要な利用許諾を未確認（無断転用・複製禁止）。取得は無効です。"
@@ -10,8 +10,8 @@
   "stages": {
     "universe": {
       "status": "cached",
-      "started_at": "2026-12-09T14:18:09.621835+00:00",
-      "completed_at": "2026-12-09T14:18:09.652752+00:00",
+      "started_at": "2026-12-09T14:34:04.728648+00:00",
+      "completed_at": "2026-12-09T14:34:04.787662+00:00",
       "input_count": 4450,
       "success_count": 4450,
       "failure_count": 0,
@@ -19,230 +19,50 @@
       "output_hash": "0c77057e23d53de326c2551d9254b366ccd8b93ba023f51b8da227cfdcdd0f7b"
     },
     "preselection": {
-      "status": "partial",
-      "started_at": "2026-12-09T14:18:09.659059+00:00",
-      "completed_at": "2026-12-09T14:20:29.977102+00:00",
+      "status": "completed",
+      "started_at": "2026-12-09T14:34:04.796091+00:00",
+      "completed_at": "2026-12-09T14:35:29.210794+00:00",
       "input_count": 3696,
       "success_count": 400,
-      "failure_count": 303,
-      "cache_hits": 3279,
-      "acquisition_errors": {
-        "quote unavailable": 303
-      },
-      "output_hash": "8613541c8c6791b388086e6576bebb3c552f0cebb55c2b239b84d0ac50dfccfe"
+      "failure_count": 0,
+      "cache_hits": 3558,
+      "output_hash": "a2cac60fab01c76724a54f4681d420848eda7160324d6d2f2ac5d34eef606ce5"
     },
     "financial": {
-      "status": "partial",
-      "started_at": "2026-12-09T14:20:29.994340+00:00",
-      "completed_at": "2026-12-09T14:26:47.187682+00:00",
+      "status": "completed",
+      "started_at": "2026-12-09T14:35:29.236680+00:00",
+      "completed_at": "2026-12-09T14:38:32.803316+00:00",
       "input_count": 400,
-      "success_count": 356,
-      "failure_count": 44,
-      "cache_hits": 245,
-      "acquisition_errors": {
-        "9434": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2146": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3632": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8410": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2120": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2331": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2317": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8729": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2181": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "5401": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "7593": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3861": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2492": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8095": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3624": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3387": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "6472": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4612": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "7956": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2337": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4927": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4680": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8876": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8219": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "6592": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "7984": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4901": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4689": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3661": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2264": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3941": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "3968": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "7267": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "547A": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "8572": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "9602": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "7164": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2127": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "281A": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2002": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "4722": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2432": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "2124": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        },
-        "256A": {
-          "reason": "YFRateLimitError",
-          "exit_code": 0
-        }
-      },
-      "output_hash": "7416e40f8acc75a3a2723a1016e272f128aa488f471a7c4743d5ca58712f5ed4"
+      "success_count": 400,
+      "failure_count": 0,
+      "cache_hits": 344,
+      "acquisition_errors": {},
+      "output_hash": "028783affc19105b3cd2e3017382af2aea41a5fe92cb9c6b23b82245d433bc1d"
     },
     "edinet": {
       "status": "partial",
-      "started_at": "2026-12-09T14:26:47.195367+00:00",
-      "completed_at": "2026-12-09T14:27:52.717282+00:00",
+      "started_at": "2026-12-09T14:38:32.815826+00:00",
+      "completed_at": "2026-12-09T14:39:19.786296+00:00",
       "input_count": 50,
-      "success_count": 45,
+      "success_count": 46,
       "failure_count": 0,
-      "cache_hits": 32,
-      "output_hash": "8b18b5805426d6cee6f850fe05b5629bee79e1e4017cb8ca37cbccdd21b31a9c"
+      "cache_hits": 41,
+      "output_hash": "6ff99bc077e57a83afca7f365af470e2946a36b5680f2348627868361dcb106f"
     },
     "tdnet": {
       "status": "unavailable",
-      "started_at": "2026-12-09T14:27:52.735861+00:00",
-      "completed_at": "2026-12-09T14:27:52.759038+00:00",
-      "input_count": 356,
+      "started_at": "2026-12-09T14:39:19.812523+00:00",
+      "completed_at": "2026-12-09T14:39:19.847528+00:00",
+      "input_count": 400,
       "success_count": 0,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "4a7678912204bfcce5350249c65655fc806156a5c9f93dc5345e8822e2fa55a3"
+      "output_hash": "75c917e965821170a275bbcbff3ced94ff5bd2f3bb2aa532a63ea4a76f799a14"
     },
     "portfolio": {
       "status": "cached",
-      "started_at": "2026-12-09T14:27:52.774040+00:00",
-      "completed_at": "2026-12-09T14:27:52.898724+00:00",
+      "started_at": "2026-12-09T14:39:19.848659+00:00",
+      "completed_at": "2026-12-09T14:39:20.008346+00:00",
       "input_count": 5,
       "success_count": 5,
       "failure_count": 0,
@@ -251,36 +71,36 @@
     },
     "ranking": {
       "status": "completed",
-      "started_at": "2026-12-09T14:27:52.899685+00:00",
-      "completed_at": "2026-12-09T14:27:53.056589+00:00",
-      "input_count": 356,
-      "success_count": 356,
+      "started_at": "2026-12-09T14:39:20.009235+00:00",
+      "completed_at": "2026-12-09T14:39:20.238213+00:00",
+      "input_count": 400,
+      "success_count": 400,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "aae0fc2e81c251044345b1954cb4dd9ad8387062388dd50df1a2efffce7e6694"
+      "output_hash": "45139045bcdbb86f5271abf726d5d2e31b0a38ade237eadc14018411c868e9cf"
     },
     "report": {
       "status": "completed",
-      "started_at": "2026-12-09T14:27:53.060149+00:00",
-      "completed_at": "2026-12-09T14:27:53.209622+00:00",
-      "input_count": 356,
-      "success_count": 356,
+      "started_at": "2026-12-09T14:39:20.250368+00:00",
+      "completed_at": "2026-12-09T14:39:20.474186+00:00",
+      "input_count": 400,
+      "success_count": 400,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "f1c6f8f04d6c721209c3966048116893f5a0433b1441447b3897331ca839f8f6"
+      "output_hash": "00a97035fb3c1a7063484a2157741b8c41519304e0989f675a94feb527bc9498"
     }
   },
-  "elapsed_seconds": 20.645,
+  "elapsed_seconds": 61.945,
   "edinet_counts": {
-    "ok": 45,
-    "no_recent_filing": 5
+    "ok": 46,
+    "no_recent_filing": 4
   },
   "edinet_reference_date": "2026-12-09",
   "tdnet_status": "unavailable",
-  "assessment_at": "2026-12-09T14:27:52.886877+00:00",
+  "assessment_at": "2026-12-09T14:39:19.992349+00:00",
   "crosscheck_counts": {
-    "not_comparable": 228,
-    "unavailable": 42
+    "not_comparable": 233,
+    "unavailable": 43
   },
-  "crosscheck_unavailable_symbols": 311
+  "crosscheck_unavailable_symbols": 354
 }
