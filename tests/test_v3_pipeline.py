@@ -158,3 +158,66 @@ def test_lock_prevents_parallel_run(tmp_path):
     p = pipeline(tmp_path)
     (p.cache / "pipeline.lock").write_text("another run")
     with pytest.raises(RuntimeError): p.run()
+
+
+def test_worker_timeout_retries_and_keeps_budget(tmp_path, monkeypatch):
+    import subprocess
+    import time
+
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    calls = []
+
+    def run(command, **kwargs):
+        calls.append(command)
+        if len(calls) == 1:
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+        atomic_json(command[-1], {"ok": True, "data": {"code": "8614"}})
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    p = pipeline(tmp_path, max_operations=2)
+    p.started = time.monotonic()
+    assert p.acquire("financial", "8614") == {"code": "8614"}
+    assert p.operations == 2
+    with pytest.raises(Paused):
+        p.acquire("financial", "8614")
+
+
+def test_failed_financial_worker_does_not_stop_remaining_candidates(tmp_path, monkeypatch):
+    import time
+    from financials import FinancialData
+    from preselection import MarketSnapshot, score_preselection
+    from universe import UniverseSecurity
+    from v3_pipeline import WorkerError
+
+    p = pipeline(tmp_path, mode="full")
+    p.state = {"stages": {"financial": {}}}
+    securities = []
+    for code in ("9991", "9992"):
+        security = UniverseSecurity(code, "synthetic", "Prime", "test", 100, "synthetic", NOW, "common_stock")
+        snapshot = MarketSnapshot(code=code, current_price=742, average_volume=100000,
+                                  average_trading_value=74200000, price_change_20d=.1,
+                                  price_change_60d=.2, ma20=700, ma60=650, distance_from_52w_high=-.1,
+                                  zero_volume_ratio=0, daily_volatility=.02, observation_count=200,
+                                  data_as_of=NOW, source="synthetic")
+        securities.append(asdict(score_preselection(security, snapshot)))
+    monkeypatch.setattr(p, "result", lambda _: {"count": 2, "selected": securities})
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    calls = []
+
+    def fetch(operation, code):
+        calls.append(code)
+        if code == "9991":
+            raise WorkerError("worker_exit", exit_code=1, retryable=True)
+        return asdict(FinancialData(code=code, fetched_at=NOW))
+
+    monkeypatch.setattr(p, "call", fetch)
+    p.started = time.monotonic()
+    value, stats = p.stage_financial()
+    assert calls == ["9991", "9991", "9992"]
+    assert [candidate["code"] for candidate in value["candidates"]] == ["9992"]
+    assert stats["status"] == "partial"
+    assert stats["failure_count"] == 1
+    assert p.state["stages"]["financial"]["acquisition_errors"] == {
+        "9991": {"reason": "worker_exit", "exit_code": 1},
+    }
