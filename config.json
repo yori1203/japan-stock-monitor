@@ -1,12 +1,7 @@
 {
   "portfolio": [
     {
-      "code": "6740",
-      "shares": 100,
-      "priority": "high"
-    },
-    {
-      "code": "6573",
+      "code": "2586",
       "shares": 100,
       "priority": "high"
     },
@@ -16,12 +11,7 @@
       "priority": "high"
     },
     {
-      "code": "4597",
-      "shares": 300,
-      "priority": "high"
-    },
-    {
-      "code": "6721",
+      "code": "9432",
       "shares": 100,
       "priority": "high"
     }
@@ -60,7 +50,6 @@
       "8316",
       "8411",
       "8766",
-      "9432",
       "9433",
       "9983",
       "9984"

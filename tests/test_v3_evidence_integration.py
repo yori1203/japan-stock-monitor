@@ -113,7 +113,7 @@ def test_existing_pipeline_outputs_exclude_unverified_bonus(tmp_path,monkeypatch
     p=Pipeline(**args);state=p.run()
     assert state['status']=='completed'
     ranked=read(tmp_path/'out/v3_final_ranking.json')['ranked_candidates']
-    assert len(ranked)==50
+    assert len(ranked)==49
     assert all(c['crosscheck_score'] is None for c in ranked)
     assert state['edinet_counts']=={'no_recent_filing':1,'unavailable':49}
     assert not p.result('edinet')['entries'].get('3660')

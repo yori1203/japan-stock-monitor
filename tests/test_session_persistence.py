@@ -14,9 +14,9 @@ BASH = os.environ.get('V3_TEST_BASH') or shutil.which('bash')
 class SessionPersistenceTests(unittest.TestCase):
     def test_config_changes_only_requested_values(self):
         config = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
-        self.assertEqual([s['code'] for s in config['portfolio']], ['6740','6573','4596','4597','6721'])
-        self.assertEqual(config['portfolio'][-1], {'code':'6721','shares':100,'priority':'high'})
-        self.assertEqual(next(s['shares'] for s in config['portfolio'] if s['code']=='4597'),300)
+        self.assertEqual([s['code'] for s in config['portfolio']], ['2586','4596','9432'])
+        self.assertEqual(config['portfolio'][-1], {'code':'9432','shares':100,'priority':'high'})
+        self.assertTrue(all(s['shares'] == 100 for s in config['portfolio']))
         self.assertEqual([s['code'] for s in config['watchlist']],['6177','2134','2410','4583'])
         self.assertEqual([config['daily_report'][s+'_time_jst'] for s in ['morning','noon','evening']],['08:30','12:30','16:00'])
 

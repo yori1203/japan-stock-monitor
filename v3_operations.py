@@ -14,8 +14,11 @@ import monitor
 from history import FIELDS, _atomic_write, _read_rows, migrate_history
 from v3_pipeline import Pipeline
 
-EXPECTED = {"portfolio": {"6740", "6573", "4596", "4597", "6721"},
+EXPECTED = {"portfolio": {"2586", "4596", "9432"},
             "watchlist": {"6177", "2134", "2410", "4583"}}
+
+
+EXPECTED_COUNT = sum(len(codes) for codes in EXPECTED.values())
 
 
 def save_signals(path, rows):
@@ -50,7 +53,7 @@ def run(session, root, output, *, now=None, pipeline_runner=full_run):
     issues, results, candidates, technical = [], [], [], []
     actual = {category: {s["code"] for s in stocks if s["category"] == category}
               for category in EXPECTED}
-    if actual != EXPECTED or len(stocks) != 9:
+    if actual != EXPECTED or len(stocks) != EXPECTED_COUNT:
         issues.append({"stage": "configuration", "status": "system_error", "reason": "required_universe_mismatch"})
     # Never stop processing the remaining required symbols after one failure.
     for stock in stocks:
@@ -100,7 +103,7 @@ def run(session, root, output, *, now=None, pipeline_runner=full_run):
     backtest.create_report(bt, bt_errors, output / "backtest_report.md", "2y", 10)
     if bt_errors:
         issues.append({"stage": "backtest", "status": "system_error", "reason": "acquisition_failure", "count": len(bt_errors)})
-    complete = (not issues and len(results) == 9 and len(candidates) == 5 and len(technical) == 5)
+    complete = (not issues and len(results) == EXPECTED_COUNT and len(candidates) == 5 and len(technical) == 5)
     path = output / f"report_{session}.md"
     monitor.create_report(results, [], [], generated_at=now, session=session, output=path)
     text = path.read_text(encoding="utf-8")

@@ -24,11 +24,9 @@ class MonitorTests(unittest.TestCase):
         watchlist = [(item["code"], item["priority"])
                      for item in stocks if item["category"] == "watchlist"]
         self.assertEqual(portfolio, [
-            ("6740", 100, "high"),
-            ("6573", 100, "high"),
+            ("2586", 100, "high"),
             ("4596", 100, "high"),
-            ("4597", 300, "high"),
-            ("6721", 100, "high"),
+            ("9432", 100, "high"),
         ])
         self.assertEqual(watchlist, [
             ("6177", "high"),

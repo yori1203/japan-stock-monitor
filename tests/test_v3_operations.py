@@ -37,10 +37,11 @@ def test_complete_sessions_preserve_top5_and_deduplicate(tmp_path, services, ses
     calls, _, pipeline = services
     for _ in range(2):
         assert ops.run(session, ROOT, tmp_path, now=NOW, pipeline_runner=pipeline) == 0
-    assert set(calls[:9]) == set.union(*ops.EXPECTED.values())
+    assert set(calls[:ops.EXPECTED_COUNT]) == set.union(*ops.EXPECTED.values())
     status = json.loads((tmp_path / "operations_status.json").read_text(encoding="utf-8"))
     assert status["top5"] == [str(8000+i) for i in range(5)]
     assert status["complete"] and not status["issues"]
+    assert status["expected"]["portfolio"] == ["2586", "4596", "9432"]
     text = (tmp_path / f"report_{session}.md").read_text(encoding="utf-8")
     assert text == (tmp_path / "report.md").read_text(encoding="utf-8")
     assert f"session: {session}" in text and "リアルタイム価格ではありません" in text
@@ -48,21 +49,21 @@ def test_complete_sessions_preserve_top5_and_deduplicate(tmp_path, services, ses
     assert (tmp_path / "backtest_report.md").exists()
     with (tmp_path / "signals.csv").open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 14 and {r["session"] for r in rows} == {session}
+    assert len(rows) == ops.EXPECTED_COUNT + 5 and {r["session"] for r in rows} == {session}
 
 
 def test_one_missing_stock_is_failure_but_remaining_stocks_are_processed(tmp_path, services, monkeypatch):
     calls, analyse, pipeline = services
     def fail_one(code, *args):
-        if code == "6740":
+        if code == "2586":
             calls.append(code)
             raise RuntimeError("secret-must-not-appear")
         return analyse(code, *args)
     monkeypatch.setattr(ops.monitor, "analyse", fail_one)
     assert ops.run("morning", ROOT, tmp_path, now=NOW, pipeline_runner=pipeline) == 1
-    assert set(calls[:9]) == set.union(*ops.EXPECTED.values())
+    assert set(calls[:ops.EXPECTED_COUNT]) == set.union(*ops.EXPECTED.values())
     text = (tmp_path / "report.md").read_text(encoding="utf-8")
-    assert "secret-must-not-appear" not in text and "system_error" in text and "6740" in text
+    assert "secret-must-not-appear" not in text and "system_error" in text and "2586" in text
 
 
 def test_incomplete_pipeline_does_not_publish_old_top5(tmp_path, services):
