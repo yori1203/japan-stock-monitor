@@ -57,6 +57,13 @@ def worker(operation, request):
     raise ValueError("unknown worker")
 
 
+class WorkerError(RuntimeError):
+    def __init__(self, reason, *, exit_code=None, retryable=False):
+        super().__init__(reason)
+        self.exit_code = exit_code
+        self.retryable = retryable
+
+
 class Pipeline:
     def __init__(self, *, mode="cached", root=None, cache_dir=None, output_dir=None,
                  new_run=False, max_seconds=180, max_operations=20, operation_timeout=30,
@@ -101,12 +108,41 @@ class Pipeline:
         inp, out = self.work / "worker-input.json", self.work / "worker-output.json"
         atomic_json(inp, request)
         out.unlink(missing_ok=True)
-        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker", operation,
-            "--request", str(inp.resolve()), "--response", str(out.resolve())],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            timeout=min(self.operation_timeout, remaining), env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-        if result.returncode or not out.exists(): raise RuntimeError(f"{operation} worker failed")
-        return read(out)
+        try:
+            result = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--worker", operation,
+                "--request", str(inp.resolve()), "--response", str(out.resolve())],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                timeout=min(self.operation_timeout, remaining), env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        except subprocess.TimeoutExpired:
+            raise WorkerError("timeout", retryable=True) from None
+        if result.returncode or not out.exists():
+            reason = "worker_exit" if result.returncode else "missing_response"
+            raise WorkerError(reason, exit_code=result.returncode, retryable=True)
+        try:
+            response = read(out)
+        except (json.JSONDecodeError, UnicodeError):
+            raise WorkerError("invalid_response") from None
+        if not isinstance(response, dict) or "ok" not in response:
+            raise WorkerError("invalid_response")
+        if not response["ok"]:
+            raise WorkerError(response["error"], exit_code=result.returncode,
+                              retryable=response["retryable"])
+        return response["data"]
+
+    def acquire(self, operation, request):
+        """Retry a transient acquisition once within the existing chunk budget."""
+        try:
+            return self.call(operation, request)
+        except WorkerError as exc:
+            if not exc.retryable:
+                raise
+            if self.operations >= self.max_operations or self.max_seconds - (time.monotonic() - self.started) < 1:
+                raise
+            time.sleep(1)
+            try:
+                return self.call(operation, request)
+            except Paused:
+                raise exc from None
 
     def run(self):
         self.started = time.monotonic()
@@ -212,18 +248,42 @@ class Pipeline:
                 (s.code not in snapshots or price_freshness([snapshots[s.code].get("data_as_of")], self.now)["status"] not in {"fresh", "acceptable"})]
             for offset in range(0, len(missing), 50):
                 batch = missing[offset:offset+50]
-                fetched = self.call("quotes", [asdict(s) for s in batch])
+                try:
+                    fetched = self.call("quotes", [asdict(s) for s in batch])
+                except WorkerError as exc:
+                    fetched = {}
+                    for security in batch:
+                        progress["failures"][security.code] = str(exc)
+                    retry = batch if exc.retryable else []
+                else:
+                    retry = [security for security in batch if security.code not in fetched]
+                if retry and self.operations < self.max_operations:
+                    time.sleep(1)
+                    try:
+                        recovered = self.call("quotes", [asdict(s) for s in retry])
+                    except Paused:
+                        pass
+                    except WorkerError as exc:
+                        for security in retry:
+                            progress["failures"][security.code] = str(exc)
+                    else:
+                        fetched.update(recovered)
                 for s in batch:
-                    if s.code in fetched: snapshots[s.code] = fetched[s.code]
-                    else: progress["failures"][s.code] = "quote unavailable"
+                    if s.code in fetched:
+                        snapshots[s.code] = fetched[s.code]
+                        progress["failures"].pop(s.code, None)
+                    else:
+                        progress["failures"].setdefault(s.code, "quote unavailable")
                     progress["done"].append(s.code)
                 atomic_json(self.cache / "quotes-cache.json", {"snapshots": snapshots})
                 atomic_json(progress_path, progress)
                 self.progress("preselection", len(securities), len(progress["done"]) - len(progress["failures"]), hits, len(progress["failures"]))
+        if progress["failures"]:
+            self.state["stages"]["preselection"]["acquisition_errors"] = dict(Counter(progress["failures"].values()))
         config = PreselectionConfig(top_n=400)
         selected = []
         for s in securities:
-            if s.code in snapshots:
+            if s.code in snapshots and s.code not in progress["failures"]:
                 c = score_preselection(s, MarketSnapshot(**snapshots[s.code]))
                 if exclusion_reason(c, config) is None: selected.append(c)
         selected.sort(key=lambda c: (-c.preselection_score, c.security.code))
@@ -254,18 +314,26 @@ class Pipeline:
             valid = code in saved and freshness([saved[code].get("fetched_at")], self.now, 7)["warning"] == "なし"
             if valid: hits += 1
             elif code not in progress["done"]:
-                data = self.call("financial", code)
-                if data and data.get("code") == code and data.get("fetched_at"): saved[code] = data
-                else: progress["failures"][code] = "financial unavailable"
+                try:
+                    data = self.acquire("financial", code)
+                except WorkerError as exc:
+                    progress["failures"][code] = {"reason": str(exc), "exit_code": exc.exit_code}
+                else:
+                    if data and data.get("code") == code and data.get("fetched_at"):
+                        saved[code] = data
+                    else:
+                        progress["failures"][code] = {"reason": "financial unavailable"}
                 progress["done"].append(code)
                 atomic_json(self.cache / "financial-cache.json", saved)
                 atomic_json(progress_path, progress)
-            if code in saved:
+            if code in saved and code not in progress["failures"]:
                 prepared.append(score_financial_candidate(c, FinancialData(**saved[code]), now=self.now))
                 industries[code] = c.security.industry
             self.progress("financial", pre["count"], len(prepared), hits, len(progress["failures"]))
         prepared.sort(key=lambda c: (-c.financial_score, -c.preselection_score, c.code))
-        if not prepared: raise ValueError("no financial candidates")
+        self.state["stages"]["financial"]["acquisition_errors"] = progress["failures"]
+        if not prepared:
+            raise ValueError("no financial candidates")
         value = {"candidates": [asdict(c) for c in prepared], "industries": industries, "count": len(prepared)}
         atomic_json(self.cache / "latest-financial.json", value)
         return value, self.stats(pre["count"], len(prepared), hits, len(progress["failures"]))
@@ -443,7 +511,16 @@ def main():
     parser.add_argument("--response")
     args = parser.parse_args()
     if args.worker:
-        atomic_json(args.response, worker(args.worker, read(args.request)))
+        try:
+            data = worker(args.worker, read(args.request))
+        except Exception as exc:
+            reason = type(exc).__name__
+            retryable = isinstance(exc, (TimeoutError, ConnectionError)) or reason in {
+                "ConnectTimeout", "ReadTimeout", "Timeout", "YFRateLimitError",
+            }
+            atomic_json(args.response, {"ok": False, "error": reason, "retryable": retryable})
+        else:
+            atomic_json(args.response, {"ok": True, "data": data})
         return 0
     options = vars(args)
     for key in ("worker", "request", "response"): options.pop(key)
