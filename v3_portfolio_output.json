@@ -1,335 +1,86 @@
 {
-  "generated_at": "2026-12-09T14:34:04.672941+00:00",
+  "generated_at": "2026-12-09T14:56:13.944945+00:00",
   "holdings": [
     {
-      "code": "6740",
-      "company_name": "ジャパンディスプレイ",
+      "code": "2586",
+      "company_name": "2586",
       "shares": 100,
       "average_cost": null,
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
-      "current_price": 48.0,
-      "price_date": "2026-09-07",
-      "previous_close": 47.0,
-      "change_pct": 2.127659574468077,
-      "volume": 16216000.0,
-      "technical": {
-        "current_price": 48.0,
-        "previous_close": 47.0,
-        "change_pct": 2.127659574468077,
-        "volume": 16216000.0,
-        "ma5": 47.2,
-        "ma25": 47.96,
-        "ma75": 51.28,
-        "rsi": 46.666666666666664,
-        "macd": -0.6309995008626359,
-        "macd_signal": -0.7463361291522828,
-        "score": 70,
-        "momentum_20d": -0.040000000000000036,
-        "data_as_of": "2026-09-07",
-        "fetched_at": "2026-09-07T11:46:16.841281+09:00",
-        "source": "Yahoo Finance (yfinance)",
-        "reasons": [
-          "株価が25日移動平均線より上",
-          "短期トレンド弱め",
-          "中期トレンド弱め",
-          "RSIは健全な上昇圏",
-          "MACDが強気",
-          "出来高が20日平均の1.5倍以上"
-        ],
-        "is_mock": false
-      },
-      "financial_data": {
-        "code": "6740",
-        "revenue": 132328000000.0,
-        "revenue_growth_yoy": -0.2961725847286344,
-        "revenue_growth_3y_cagr": -0.21229566927570354,
-        "operating_income": -18693000000.0,
-        "operating_income_growth_yoy": -0.4956969811422559,
-        "operating_margin": -0.05071,
-        "net_income": -19810000000.0,
-        "eps": -3.2,
-        "eps_growth_yoy": -0.7468354430379747,
-        "book_value_per_share": 0.536,
-        "per": null,
-        "pbr": 89.55224,
-        "roe": null,
-        "roa": -0.05427,
-        "equity_ratio": -0.0596790290386968,
-        "cash_and_equivalents": 27755000000.0,
-        "total_debt": 65000000000.0,
-        "free_cash_flow": -23286000000.0,
-        "market_cap": 204750618624.0,
-        "equity": -7415000000.0,
-        "total_assets": 124248000000.0,
-        "dividend_yield": null,
-        "payout_ratio": 0.0,
-        "forward_revenue": null,
-        "forward_eps": -4.77,
-        "earnings_growth_forecast": null,
-        "analyst_revision": null,
-        "dilution_risk": null,
-        "previous_equity_ratio": 0.04653754956732036,
-        "previous_total_debt": 59500000000.0,
-        "consecutive_loss_years": 4,
-        "source": "Yahoo Finance (yfinance)",
-        "period_end": "2026-03-31",
-        "fetched_at": "2026-09-07T11:46:23.365526+09:00"
-      },
+      "current_price": 36.0,
+      "price_date": "2026-12-09",
+      "previous_close": null,
+      "change_pct": null,
+      "volume": null,
+      "technical": {},
+      "financial_data": {},
       "edinet_data": {},
       "unrealized_pnl": null,
       "unrealized_pnl_pct": null,
-      "portfolio_score": 35.54,
+      "portfolio_score": 10.0,
       "components": {
-        "financial": 11.42,
-        "technical": 70,
-        "momentum": 41.99999999999999,
+        "financial": null,
+        "technical": null,
+        "momentum": 10.000000000000007,
         "edinet": null,
-        "risk": 0,
+        "risk": null,
         "event": null
       },
-      "available_weight": 75,
-      "ranking_equivalent_score": 42.89,
+      "available_weight": 15,
+      "ranking_equivalent_score": null,
       "available_components": [
-        "financial",
-        "technical",
-        "momentum",
-        "risk"
+        "momentum"
       ],
       "missing_components": [
+        "financial",
+        "technical",
         "edinet",
+        "risk",
         "event"
       ],
       "evaluation_reasons": [
-        "weak_fcf",
-        "株価が25日移動平均線より上",
-        "短期トレンド弱め",
-        "中期トレンド弱め",
-        "RSIは健全な上昇圏",
-        "MACDが強気",
-        "出来高が20日平均の1.5倍以上",
-        "20営業日騰落率 -4.00%"
+        "20営業日騰落率 -20.00%"
       ],
-      "action": "stop_loss_watch",
+      "action": "reduce",
       "confidence": "low",
       "decision_reasons": {
         "保有継続": "別の警戒・評価条件を優先",
         "買い増し候補": "75点以上・観測リスクなしの条件未成立、または警戒条件を優先",
         "利確警戒": "RSI過熱・含み益条件未成立、または重大リスクを優先（取得単価なしでは損益条件未評価）",
-        "損切り警戒": "債務超過等の重大リスク、または登録取得単価に対し15%以上の含み損",
-        "様子見": "株価が古い/基準日不明のため最新データ確認待ち。暫定評価と併記",
-        "縮小検討": "40点未満ではない、または重大リスクを優先"
-      },
-      "financial_status": "ok",
-      "technical_status": "ok",
-      "edinet_status": "unavailable",
-      "tdnet_status": "unavailable",
-      "positive_flags": [
-        "strong_technical"
-      ],
-      "risk_flags": [
-        "consecutive_losses",
-        "declining_equity_ratio",
-        "extreme_valuation",
-        "large_negative_fcf",
-        "negative_equity",
-        "operating_loss"
-      ],
-      "freshness": {
-        "stock_price": {
-          "status": "stale",
-          "oldest": "2026-09-07",
-          "newest": "2026-09-07",
-          "warning": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07",
-          "reason": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07"
-        },
-        "fundamentals": {
-          "status": "stale",
-          "oldest": "2026-09-07T11:46:23.365526+09:00",
-          "newest": "2026-09-07T11:46:23.365526+09:00",
-          "reason": "最古データは93.5日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは93.5日前（許容7日）"
-        },
-        "fundamentals_period": {
-          "status": "stale",
-          "oldest": "2026-03-31T00:00:00+09:00",
-          "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは254.0日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは254.0日前（許容180日）"
-        },
-        "EDINET": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
-        },
-        "TDnet": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
-        }
-      },
-      "comment": "市場・財務・材料ベースの暫定判定。取得単価未登録のため損益率・厳密な利確/損切り価格は算出不可。一部データ未照合。"
-    },
-    {
-      "code": "6573",
-      "company_name": "CRAVIA",
-      "shares": 100,
-      "average_cost": null,
-      "purchase_price_status": "missing",
-      "cost_basis_status": "missing",
-      "current_price": 28.0,
-      "price_date": "2026-09-07",
-      "previous_close": 27.0,
-      "change_pct": 3.703703703703698,
-      "volume": 93200.0,
-      "technical": {
-        "current_price": 28.0,
-        "previous_close": 27.0,
-        "change_pct": 3.703703703703698,
-        "volume": 93200.0,
-        "ma5": 28.4,
-        "ma25": 27.88,
-        "ma75": 26.653333333333332,
-        "rsi": 55.55555555555556,
-        "macd": 0.44833376677685166,
-        "macd_signal": 0.6610091762316076,
-        "score": 72,
-        "momentum_20d": 0.07692307692307687,
-        "data_as_of": "2026-09-07",
-        "fetched_at": "2026-09-07T11:46:27.128913+09:00",
-        "source": "Yahoo Finance (yfinance)",
-        "reasons": [
-          "株価が25日移動平均線より上",
-          "短期トレンド上向き",
-          "中期上昇トレンド",
-          "RSIは健全な上昇圏",
-          "MACDが弱気",
-          "出来高が低調"
-        ],
-        "is_mock": false
-      },
-      "financial_data": {
-        "code": "6573",
-        "revenue": 546224000.0,
-        "revenue_growth_yoy": 0.19911925026508115,
-        "revenue_growth_3y_cagr": 0.06895933339637161,
-        "operating_income": -282201000.0,
-        "operating_income_growth_yoy": -0.06544200925944321,
-        "operating_margin": -0.4011,
-        "net_income": -258588000.0,
-        "eps": -8.8,
-        "eps_growth_yoy": -0.41630901287553645,
-        "book_value_per_share": 7.865,
-        "per": null,
-        "pbr": 3.5600765,
-        "roe": null,
-        "roa": null,
-        "equity_ratio": 0.6428216149042031,
-        "cash_and_equivalents": 89161000.0,
-        "total_debt": 130748000.0,
-        "free_cash_flow": -287503000.0,
-        "market_cap": 1867182208.0,
-        "equity": 425195000.0,
-        "total_assets": 661451000.0,
-        "dividend_yield": null,
-        "payout_ratio": 0.0,
-        "forward_revenue": null,
-        "forward_eps": null,
-        "earnings_growth_forecast": null,
-        "analyst_revision": null,
-        "dilution_risk": null,
-        "previous_equity_ratio": 0.6136940407589347,
-        "previous_total_debt": 138324000.0,
-        "consecutive_loss_years": 4,
-        "source": "Yahoo Finance (yfinance)",
-        "period_end": "2025-12-31",
-        "fetched_at": "2026-09-07T11:46:34.020616+09:00"
-      },
-      "edinet_data": {},
-      "unrealized_pnl": null,
-      "unrealized_pnl_pct": null,
-      "portfolio_score": 48.72,
-      "components": {
-        "financial": 34.92,
-        "technical": 72,
-        "momentum": 65.38461538461537,
-        "edinet": null,
-        "risk": 0,
-        "event": null
-      },
-      "available_weight": 75,
-      "ranking_equivalent_score": 52.32,
-      "available_components": [
-        "financial",
-        "technical",
-        "momentum",
-        "risk"
-      ],
-      "missing_components": [
-        "edinet",
-        "event"
-      ],
-      "evaluation_reasons": [
-        "strong_revenue_growth",
-        "strong_equity_ratio",
-        "weak_fcf",
-        "株価が25日移動平均線より上",
-        "短期トレンド上向き",
-        "中期上昇トレンド",
-        "RSIは健全な上昇圏",
-        "MACDが弱気",
-        "出来高が低調",
-        "20営業日騰落率 7.69%"
-      ],
-      "action": "hold",
-      "confidence": "low",
-      "decision_reasons": {
-        "保有継続": "強い売却・買い増し条件に該当せず、継続監視",
-        "買い増し候補": "75点以上・観測リスクなしの条件未成立、または警戒条件を優先",
-        "利確警戒": "RSI過熱・含み益条件未成立、または重大リスクを優先（取得単価なしでは損益条件未評価）",
         "損切り警戒": "重大リスク・含み損条件未成立（取得単価なしでは損益条件未評価）",
-        "様子見": "株価が古い/基準日不明のため最新データ確認待ち。暫定評価と併記",
-        "縮小検討": "40点未満ではない、または重大リスクを優先"
+        "様子見": "鮮度条件による保留なし。暫定評価を参照",
+        "縮小検討": "総合10.00点が40点未満"
       },
-      "financial_status": "ok",
-      "technical_status": "ok",
+      "financial_status": "unavailable",
+      "technical_status": "partial",
       "edinet_status": "unavailable",
       "tdnet_status": "unavailable",
-      "positive_flags": [
-        "strong_equity_ratio",
-        "strong_revenue_growth",
-        "strong_technical"
-      ],
+      "positive_flags": [],
       "risk_flags": [
-        "consecutive_losses",
-        "large_negative_fcf",
-        "operating_loss"
+        "negative_momentum"
       ],
       "freshness": {
         "stock_price": {
-          "status": "stale",
-          "oldest": "2026-09-07",
-          "newest": "2026-09-07",
-          "warning": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07",
-          "reason": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07"
+          "status": "fresh",
+          "oldest": "2026-12-09",
+          "newest": "2026-12-09",
+          "warning": "なし",
+          "reason": "直近の確定営業日終値 2026-12-09 と一致"
         },
         "fundamentals": {
-          "status": "stale",
-          "oldest": "2026-09-07T11:46:34.020616+09:00",
-          "newest": "2026-09-07T11:46:34.020616+09:00",
-          "reason": "最古データは93.5日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは93.5日前（許容7日）"
+          "status": "unknown",
+          "oldest": null,
+          "newest": null,
+          "warning": "取得日時・基準日不明",
+          "reason": "取得日時・基準日不明"
         },
         "fundamentals_period": {
-          "status": "stale",
-          "oldest": "2025-12-31T00:00:00+09:00",
-          "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは344.0日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは344.0日前（許容180日）"
+          "status": "unknown",
+          "oldest": null,
+          "newest": null,
+          "warning": "取得日時・基準日不明",
+          "reason": "取得日時・基準日不明"
         },
         "EDINET": {
           "status": "unknown",
@@ -521,235 +272,163 @@
       "comment": "市場・財務・材料ベースの暫定判定。取得単価未登録のため損益率・厳密な利確/損切り価格は算出不可。一部データ未照合。"
     },
     {
-      "code": "4597",
-      "company_name": "ソレイジア・ファーマ",
-      "shares": 300,
-      "average_cost": null,
-      "purchase_price_status": "missing",
-      "cost_basis_status": "missing",
-      "current_price": 29.0,
-      "price_date": "2026-09-07",
-      "previous_close": 29.0,
-      "change_pct": 0.0,
-      "volume": 36101500.0,
-      "technical": {
-        "current_price": 29.0,
-        "previous_close": 29.0,
-        "change_pct": 0.0,
-        "volume": 36101500.0,
-        "ma5": 29.2,
-        "ma25": 30.64,
-        "ma75": 27.12,
-        "rsi": 33.33333333333333,
-        "macd": -0.028179242578332264,
-        "macd_signal": 0.4168435604010132,
-        "score": 28,
-        "momentum_20d": -0.033333333333333326,
-        "data_as_of": "2026-09-07",
-        "fetched_at": "2026-09-07T11:46:47.548179+09:00",
-        "source": "Yahoo Finance (yfinance)",
-        "reasons": [
-          "株価が25日移動平均線より下",
-          "短期トレンド弱め",
-          "中期上昇トレンド",
-          "MACDが弱気",
-          "出来高が低調"
-        ],
-        "is_mock": false
-      },
-      "financial_data": {
-        "code": "4597",
-        "revenue": 429000000.0,
-        "revenue_growth_yoy": 0.35759493670886067,
-        "revenue_growth_3y_cagr": -0.2676058198302712,
-        "operating_income": -860000000.0,
-        "operating_income_growth_yoy": -0.558974358974359,
-        "operating_margin": -132.5,
-        "net_income": -876000000.0,
-        "eps": -3.15,
-        "eps_growth_yoy": -0.626247916675092,
-        "book_value_per_share": 5.319,
-        "per": null,
-        "pbr": 5.4521527,
-        "roe": -0.65982,
-        "roa": -0.29646,
-        "equity_ratio": 0.7795957651588066,
-        "cash_and_equivalents": 1378000000.0,
-        "total_debt": 16000000.0,
-        "free_cash_flow": -1034000000.0,
-        "market_cap": 7917151232.0,
-        "equity": 1620000000.0,
-        "total_assets": 2078000000.0,
-        "dividend_yield": null,
-        "payout_ratio": 0.0,
-        "forward_revenue": null,
-        "forward_eps": -2.1,
-        "earnings_growth_forecast": null,
-        "analyst_revision": null,
-        "dilution_risk": null,
-        "previous_equity_ratio": 0.7632743362831859,
-        "previous_total_debt": 12000000.0,
-        "consecutive_loss_years": 4,
-        "source": "Yahoo Finance (yfinance)",
-        "period_end": "2025-12-31",
-        "fetched_at": "2026-09-07T11:46:53.696321+09:00"
-      },
-      "edinet_data": {},
-      "unrealized_pnl": null,
-      "unrealized_pnl_pct": null,
-      "portfolio_score": 28.28,
-      "components": {
-        "financial": 30.83,
-        "technical": 28,
-        "momentum": 43.333333333333336,
-        "edinet": null,
-        "risk": 0,
-        "event": null
-      },
-      "available_weight": 75,
-      "ranking_equivalent_score": 53.85,
-      "available_components": [
-        "financial",
-        "technical",
-        "momentum",
-        "risk"
-      ],
-      "missing_components": [
-        "edinet",
-        "event"
-      ],
-      "evaluation_reasons": [
-        "strong_revenue_growth",
-        "strong_equity_ratio",
-        "weak_fcf",
-        "株価が25日移動平均線より下",
-        "短期トレンド弱め",
-        "中期上昇トレンド",
-        "MACDが弱気",
-        "出来高が低調",
-        "20営業日騰落率 -3.33%"
-      ],
-      "action": "reduce",
-      "confidence": "low",
-      "decision_reasons": {
-        "保有継続": "別の警戒・評価条件を優先",
-        "買い増し候補": "75点以上・観測リスクなしの条件未成立、または警戒条件を優先",
-        "利確警戒": "RSI過熱・含み益条件未成立、または重大リスクを優先（取得単価なしでは損益条件未評価）",
-        "損切り警戒": "重大リスク・含み損条件未成立（取得単価なしでは損益条件未評価）",
-        "様子見": "株価が古い/基準日不明のため最新データ確認待ち。暫定評価と併記",
-        "縮小検討": "総合28.28点が40点未満"
-      },
-      "financial_status": "ok",
-      "technical_status": "ok",
-      "edinet_status": "unavailable",
-      "tdnet_status": "unavailable",
-      "positive_flags": [
-        "strong_equity_ratio",
-        "strong_revenue_growth"
-      ],
-      "risk_flags": [
-        "consecutive_losses",
-        "large_negative_fcf",
-        "operating_loss",
-        "weak_technical"
-      ],
-      "freshness": {
-        "stock_price": {
-          "status": "stale",
-          "oldest": "2026-09-07",
-          "newest": "2026-09-07",
-          "warning": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07",
-          "reason": "必要な直近営業日終値 2026-12-09 に対し最古の株価基準日は 2026-09-07"
-        },
-        "fundamentals": {
-          "status": "stale",
-          "oldest": "2026-09-07T11:46:53.696321+09:00",
-          "newest": "2026-09-07T11:46:53.696321+09:00",
-          "reason": "最古データは93.5日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは93.5日前（許容7日）"
-        },
-        "fundamentals_period": {
-          "status": "stale",
-          "oldest": "2025-12-31T00:00:00+09:00",
-          "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは344.0日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは344.0日前（許容180日）"
-        },
-        "EDINET": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
-        },
-        "TDnet": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
-        }
-      },
-      "comment": "市場・財務・材料ベースの暫定判定。取得単価未登録のため損益率・厳密な利確/損切り価格は算出不可。一部データ未照合。"
-    },
-    {
-      "code": "6721",
-      "company_name": "6721",
+      "code": "9432",
+      "company_name": "9432",
       "shares": 100,
       "average_cost": null,
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
-      "current_price": 106.0,
+      "current_price": 175.6999969482422,
       "price_date": "2026-12-09",
       "previous_close": null,
       "change_pct": null,
       "volume": null,
       "technical": {},
-      "financial_data": {},
+      "financial_data": {
+        "code": "9432",
+        "revenue": 14409121000000.0,
+        "revenue_growth_yoy": 0.05139788629135045,
+        "revenue_growth_3y_cagr": 0.03131019639293742,
+        "operating_income": 1786410000000.0,
+        "operating_income_growth_yoy": 0.06993787279765273,
+        "operating_margin": 0.10609,
+        "net_income": 1037032000000.0,
+        "eps": 11.48,
+        "eps_growth_yoy": null,
+        "book_value_per_share": 122.46,
+        "per": 15.304878,
+        "pbr": 1.4347541,
+        "roe": 0.09751,
+        "roa": 0.0242,
+        "equity_ratio": 0.20820549805817518,
+        "cash_and_equivalents": 3368146000000.0,
+        "total_debt": 16919540000000.0,
+        "free_cash_flow": -770542000000.0,
+        "market_cap": 14158680555520.0,
+        "equity": 9727623000000.0,
+        "total_assets": 46721259000000.0,
+        "dividend_yield": 3.11,
+        "payout_ratio": 0.4661,
+        "forward_revenue": null,
+        "forward_eps": 14.55,
+        "earnings_growth_forecast": -0.317,
+        "analyst_revision": null,
+        "dilution_risk": null,
+        "previous_equity_ratio": 0.34001140225177007,
+        "previous_total_debt": 11171213000000.0,
+        "consecutive_loss_years": 0,
+        "source": "Yahoo Finance (yfinance)",
+        "period_end": "2026-03-31",
+        "fetched_at": "2026-12-09T14:35:31.454682+00:00",
+        "field_metadata": {
+          "revenue": {
+            "source_field": "Operating Revenue",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_kind": "annual",
+            "scope": "unknown",
+            "original_unit": "JPY",
+            "normalization_multiplier": 1,
+            "source": "annual_statement"
+          },
+          "operating_income": {
+            "source_field": "Operating Income",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_kind": "annual",
+            "scope": "unknown",
+            "original_unit": "JPY",
+            "normalization_multiplier": 1,
+            "source": "annual_statement"
+          },
+          "net_income": {
+            "source_field": "Net Income",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_kind": "annual",
+            "scope": "unknown",
+            "original_unit": "JPY",
+            "normalization_multiplier": 1,
+            "source": "annual_statement"
+          },
+          "equity": {
+            "source_field": "Stockholders Equity",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_kind": "instant",
+            "scope": "unknown",
+            "original_unit": "JPY",
+            "normalization_multiplier": 1,
+            "source": "annual_statement"
+          },
+          "total_assets": {
+            "source_field": "Total Assets",
+            "period_start": null,
+            "period_end": "2026-03-31",
+            "period_kind": "instant",
+            "scope": "unknown",
+            "original_unit": "JPY",
+            "normalization_multiplier": 1,
+            "source": "annual_statement"
+          },
+          "eps": {
+            "source": "info",
+            "source_field": "trailingEps",
+            "period_start": null,
+            "period_end": null,
+            "period_kind": "trailing",
+            "scope": "unknown",
+            "normalization_multiplier": 1,
+            "original_unit": "JPY/shares"
+          }
+        }
+      },
       "edinet_data": {},
       "unrealized_pnl": null,
       "unrealized_pnl_pct": null,
-      "portfolio_score": 13.08,
+      "portfolio_score": 48.16,
       "components": {
-        "financial": null,
+        "financial": 46.15,
         "technical": null,
-        "momentum": 13.076923076923073,
+        "momentum": 63.61701756625191,
         "edinet": null,
-        "risk": null,
+        "risk": 30.0,
         "event": null
       },
-      "available_weight": 15,
-      "ranking_equivalent_score": null,
+      "available_weight": 50,
+      "ranking_equivalent_score": 64.46,
       "available_components": [
-        "momentum"
+        "financial",
+        "momentum",
+        "risk"
       ],
       "missing_components": [
-        "financial",
         "technical",
         "edinet",
-        "risk",
         "event"
       ],
       "evaluation_reasons": [
-        "20営業日騰落率 -18.46%"
+        "weak_fcf",
+        "20営業日騰落率 6.81%"
       ],
-      "action": "reduce",
+      "action": "hold",
       "confidence": "low",
       "decision_reasons": {
-        "保有継続": "別の警戒・評価条件を優先",
+        "保有継続": "強い売却・買い増し条件に該当せず、継続監視",
         "買い増し候補": "75点以上・観測リスクなしの条件未成立、または警戒条件を優先",
         "利確警戒": "RSI過熱・含み益条件未成立、または重大リスクを優先（取得単価なしでは損益条件未評価）",
         "損切り警戒": "重大リスク・含み損条件未成立（取得単価なしでは損益条件未評価）",
         "様子見": "鮮度条件による保留なし。暫定評価を参照",
-        "縮小検討": "総合13.08点が40点未満"
+        "縮小検討": "40点未満ではない、または重大リスクを優先"
       },
-      "financial_status": "unavailable",
+      "financial_status": "ok",
       "technical_status": "partial",
       "edinet_status": "unavailable",
       "tdnet_status": "unavailable",
       "positive_flags": [],
       "risk_flags": [
-        "negative_momentum"
+        "declining_equity_ratio",
+        "rapid_debt_increase"
       ],
       "freshness": {
         "stock_price": {
@@ -760,18 +439,18 @@
           "reason": "直近の確定営業日終値 2026-12-09 と一致"
         },
         "fundamentals": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
+          "status": "fresh",
+          "oldest": "2026-12-09T14:35:31.454682+00:00",
+          "newest": "2026-12-09T14:35:31.454682+00:00",
+          "reason": "最古データは0.0日前（許容7日）",
+          "warning": "なし"
         },
         "fundamentals_period": {
-          "status": "unknown",
-          "oldest": null,
-          "newest": null,
-          "warning": "取得日時・基準日不明",
-          "reason": "取得日時・基準日不明"
+          "status": "stale",
+          "oldest": "2026-03-31T00:00:00+09:00",
+          "newest": "2026-03-31T00:00:00+09:00",
+          "reason": "最古データは254.0日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは254.0日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
