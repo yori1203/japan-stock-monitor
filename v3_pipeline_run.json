@@ -2,14 +2,16 @@
   "version": 1,
   "mode": "full",
   "input_hash": "38823adb103f687ab439fce14077bc84cc41c6a84974a5161f60e8ec99092569",
-  "started_at": "2026-12-09T07:52:28.297490+00:00",
-  "status": "failed",
-  "warnings": [],
+  "started_at": "2026-12-09T14:18:09.601667+00:00",
+  "status": "completed",
+  "warnings": [
+    "TDnet公開情報の自動取得・保存に必要な利用許諾を未確認（無断転用・複製禁止）。取得は無効です。"
+  ],
   "stages": {
     "universe": {
       "status": "cached",
-      "started_at": "2026-12-09T07:52:28.329271+00:00",
-      "completed_at": "2026-12-09T07:52:28.381526+00:00",
+      "started_at": "2026-12-09T14:18:09.621835+00:00",
+      "completed_at": "2026-12-09T14:18:09.652752+00:00",
       "input_count": 4450,
       "success_count": 4450,
       "failure_count": 0,
@@ -18,69 +20,267 @@
     },
     "preselection": {
       "status": "partial",
-      "started_at": "2026-12-09T07:52:28.397552+00:00",
-      "completed_at": "2026-12-09T07:55:46.325384+00:00",
+      "started_at": "2026-12-09T14:18:09.659059+00:00",
+      "completed_at": "2026-12-09T14:20:29.977102+00:00",
       "input_count": 3696,
       "success_count": 400,
-      "failure_count": 2172,
-      "cache_hits": 1511,
-      "output_hash": "def324c50bdde29ed80eae582940a81739c3c18b8301984ad619ac6f16d670fd"
+      "failure_count": 303,
+      "cache_hits": 3279,
+      "acquisition_errors": {
+        "quote unavailable": 303
+      },
+      "output_hash": "8613541c8c6791b388086e6576bebb3c552f0cebb55c2b239b84d0ac50dfccfe"
     },
     "financial": {
-      "status": "failed",
-      "started_at": "2026-12-09T07:55:46.356966+00:00",
-      "completed_at": null,
+      "status": "partial",
+      "started_at": "2026-12-09T14:20:29.994340+00:00",
+      "completed_at": "2026-12-09T14:26:47.187682+00:00",
       "input_count": 400,
-      "success_count": 0,
-      "failure_count": 1,
-      "cache_hits": 0,
-      "error": "RuntimeError"
+      "success_count": 356,
+      "failure_count": 44,
+      "cache_hits": 245,
+      "acquisition_errors": {
+        "9434": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2146": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3632": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8410": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2120": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2331": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2317": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8729": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2181": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "5401": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "7593": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3861": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2492": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8095": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3624": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3387": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "6472": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4612": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "7956": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2337": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4927": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4680": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8876": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8219": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "6592": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "7984": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4901": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4689": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3661": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2264": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3941": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "3968": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "7267": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "547A": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "8572": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "9602": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "7164": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2127": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "281A": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2002": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "4722": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2432": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "2124": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        },
+        "256A": {
+          "reason": "YFRateLimitError",
+          "exit_code": 0
+        }
+      },
+      "output_hash": "7416e40f8acc75a3a2723a1016e272f128aa488f471a7c4743d5ca58712f5ed4"
     },
     "edinet": {
-      "status": "pending",
-      "started_at": null,
-      "completed_at": null,
-      "input_count": 0,
-      "success_count": 0,
+      "status": "partial",
+      "started_at": "2026-12-09T14:26:47.195367+00:00",
+      "completed_at": "2026-12-09T14:27:52.717282+00:00",
+      "input_count": 50,
+      "success_count": 45,
       "failure_count": 0,
-      "cache_hits": 0
+      "cache_hits": 32,
+      "output_hash": "8b18b5805426d6cee6f850fe05b5629bee79e1e4017cb8ca37cbccdd21b31a9c"
     },
     "tdnet": {
-      "status": "pending",
-      "started_at": null,
-      "completed_at": null,
-      "input_count": 0,
+      "status": "unavailable",
+      "started_at": "2026-12-09T14:27:52.735861+00:00",
+      "completed_at": "2026-12-09T14:27:52.759038+00:00",
+      "input_count": 356,
       "success_count": 0,
       "failure_count": 0,
-      "cache_hits": 0
+      "cache_hits": 0,
+      "output_hash": "4a7678912204bfcce5350249c65655fc806156a5c9f93dc5345e8822e2fa55a3"
     },
     "portfolio": {
-      "status": "pending",
-      "started_at": null,
-      "completed_at": null,
-      "input_count": 0,
-      "success_count": 0,
+      "status": "cached",
+      "started_at": "2026-12-09T14:27:52.774040+00:00",
+      "completed_at": "2026-12-09T14:27:52.898724+00:00",
+      "input_count": 5,
+      "success_count": 5,
       "failure_count": 0,
-      "cache_hits": 0
+      "cache_hits": 5,
+      "output_hash": "ff668c6c5d065ac3b533d21e4938f1c3c29d03ea711c63113594fbff64382fd4"
     },
     "ranking": {
-      "status": "pending",
-      "started_at": null,
-      "completed_at": null,
-      "input_count": 0,
-      "success_count": 0,
+      "status": "completed",
+      "started_at": "2026-12-09T14:27:52.899685+00:00",
+      "completed_at": "2026-12-09T14:27:53.056589+00:00",
+      "input_count": 356,
+      "success_count": 356,
       "failure_count": 0,
-      "cache_hits": 0
+      "cache_hits": 0,
+      "output_hash": "aae0fc2e81c251044345b1954cb4dd9ad8387062388dd50df1a2efffce7e6694"
     },
     "report": {
-      "status": "pending",
-      "started_at": null,
-      "completed_at": null,
-      "input_count": 0,
-      "success_count": 0,
+      "status": "completed",
+      "started_at": "2026-12-09T14:27:53.060149+00:00",
+      "completed_at": "2026-12-09T14:27:53.209622+00:00",
+      "input_count": 356,
+      "success_count": 356,
       "failure_count": 0,
-      "cache_hits": 0
+      "cache_hits": 0,
+      "output_hash": "f1c6f8f04d6c721209c3966048116893f5a0433b1441447b3897331ca839f8f6"
     }
   },
-  "elapsed_seconds": 16.835
+  "elapsed_seconds": 20.645,
+  "edinet_counts": {
+    "ok": 45,
+    "no_recent_filing": 5
+  },
+  "edinet_reference_date": "2026-12-09",
+  "tdnet_status": "unavailable",
+  "assessment_at": "2026-12-09T14:27:52.886877+00:00",
+  "crosscheck_counts": {
+    "not_comparable": 228,
+    "unavailable": 42
+  },
+  "crosscheck_unavailable_symbols": 311
 }
