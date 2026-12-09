@@ -340,9 +340,10 @@ def to_discovery_candidates(candidates: Iterable[PreselectedCandidate]) -> list[
 class YFinanceBatchProvider:
     """One yfinance request per bounded batch, never one request per symbol."""
 
-    def __init__(self, *, period: str = "1y", timeout: int = 30):
+    def __init__(self, *, period: str = "1y", timeout: int = 30, threads: bool | int = True):
         self.period = period
         self.timeout = timeout
+        self.threads = threads
 
     def fetch_batch(self, securities: Sequence[UniverseSecurity]) -> Mapping[str, MarketSnapshot]:
         import yfinance as yf
@@ -352,7 +353,7 @@ class YFinanceBatchProvider:
             return {}
         raw = yf.download(
             list(ticker_to_code), period=self.period, interval="1d", group_by="ticker",
-            auto_adjust=False, actions=False, progress=False, threads=True, timeout=self.timeout,
+            auto_adjust=False, actions=False, progress=False, threads=self.threads, timeout=self.timeout,
         )
         result: dict[str, MarketSnapshot] = {}
         for ticker, code in ticker_to_code.items():

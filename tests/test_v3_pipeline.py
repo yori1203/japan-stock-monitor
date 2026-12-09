@@ -183,12 +183,13 @@ def test_worker_timeout_retries_and_keeps_budget(tmp_path, monkeypatch):
         p.acquire("financial", "8614")
 
 
-def test_failed_financial_worker_does_not_stop_remaining_candidates(tmp_path, monkeypatch):
+@pytest.mark.parametrize("rate_limited", [False, True])
+def test_failed_financial_worker_does_not_stop_remaining_candidates(tmp_path, monkeypatch, rate_limited):
     import time
     from financials import FinancialData
     from preselection import MarketSnapshot, score_preselection
     from universe import UniverseSecurity
-    from v3_pipeline import WorkerError
+    from v3_pipeline import WorkerError, YAHOO_RATE_LIMIT
 
     p = pipeline(tmp_path, mode="full")
     p.state = {"stages": {"financial": {}}}
@@ -208,16 +209,31 @@ def test_failed_financial_worker_does_not_stop_remaining_candidates(tmp_path, mo
     def fetch(operation, code):
         calls.append(code)
         if code == "9991":
-            raise WorkerError("worker_exit", exit_code=1, retryable=True)
+            reason = YAHOO_RATE_LIMIT if rate_limited else "worker_exit"
+            raise WorkerError(reason, exit_code=1, retryable=True)
         return asdict(FinancialData(code=code, fetched_at=NOW))
 
     monkeypatch.setattr(p, "call", fetch)
     p.started = time.monotonic()
+    if rate_limited:
+        clock = [1000]
+        monkeypatch.setattr(time, "time", lambda: clock[0])
+        with pytest.raises(Paused):
+            p.stage_financial()
+        assert p.state["stages"]["financial"]["retry_at"] == 1030
+        with pytest.raises(Paused):
+            p.stage_financial()
+        assert calls == ["9991"]
+        clock[0] = 1030
+        with pytest.raises(Paused):
+            p.stage_financial()
+        assert p.state["stages"]["financial"]["retry_at"] == 1090
+        clock[0] = 1090
     value, stats = p.stage_financial()
-    assert calls == ["9991", "9991", "9992"]
+    assert calls == ["9991"] * (3 if rate_limited else 2) + ["9992"]
     assert [candidate["code"] for candidate in value["candidates"]] == ["9992"]
     assert stats["status"] == "partial"
     assert stats["failure_count"] == 1
     assert p.state["stages"]["financial"]["acquisition_errors"] == {
-        "9991": {"reason": "worker_exit", "exit_code": 1},
+        "9991": {"reason": YAHOO_RATE_LIMIT if rate_limited else "worker_exit", "exit_code": 1},
     }

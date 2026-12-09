@@ -36,7 +36,8 @@ def full_run(root, output):
                          max_seconds=180, max_operations=20).run()
         if state["status"] != "paused":
             break
-        time.sleep(15)
+        retry_at = state["stages"].get("financial", {}).get("retry_at", 0)
+        time.sleep(max(15, retry_at - time.time()))
     return state
 
 

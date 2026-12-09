@@ -25,6 +25,8 @@ from v3_freshness import price_freshness, age_freshness
 from v3_portfolio import analyse_portfolio
 
 STAGES = ("universe", "preselection", "financial", "edinet", "tdnet", "portfolio", "ranking", "report")
+YAHOO_RATE_LIMIT = "YFRateLimitError"
+FINANCIAL_BACKOFF_SECONDS = (30, 60)
 TERMINAL = {"completed", "cached", "skipped", "partial", "unavailable"}
 
 
@@ -47,7 +49,7 @@ def worker(operation, request):
     if operation == "quotes":
         from universe import UniverseSecurity
         from preselection import YFinanceBatchProvider
-        return {k: asdict(v) for k, v in YFinanceBatchProvider(timeout=12).fetch_batch([UniverseSecurity(**s) for s in request]).items()}
+        return {k: asdict(v) for k, v in YFinanceBatchProvider(timeout=8, threads=4).fetch_batch([UniverseSecurity(**s) for s in request]).items()}
     if operation == "financial":
         from financials import YahooFinanceAdapter
         return asdict(YahooFinanceAdapter().fetch(request))
@@ -101,6 +103,10 @@ class Pipeline:
 
     def call(self, operation, request):
         remaining = self.max_seconds - (time.monotonic() - self.started)
+        # Space out Yahoo subprocesses, including retries, without charging cached results.
+        if self.executor is None and operation in {"quotes", "financial"} and self.operations < self.max_operations and remaining >= 2:
+            time.sleep(1)
+            remaining = self.max_seconds - (time.monotonic() - self.started)
         if self.operations >= self.max_operations or remaining < 1: raise Paused("operation budget reached")
         self.operations += 1
         if self.executor:
@@ -134,7 +140,7 @@ class Pipeline:
         try:
             return self.call(operation, request)
         except WorkerError as exc:
-            if not exc.retryable:
+            if not exc.retryable or str(exc) == YAHOO_RATE_LIMIT:
                 raise
             if self.operations >= self.max_operations or self.max_seconds - (time.monotonic() - self.started) < 1:
                 raise
@@ -246,8 +252,8 @@ class Pipeline:
         if self.mode == "full":
             missing = [s for s in securities if s.code not in progress["done"] and
                 (s.code not in snapshots or price_freshness([snapshots[s.code].get("data_as_of")], self.now)["status"] not in {"fresh", "acceptable"})]
-            for offset in range(0, len(missing), 50):
-                batch = missing[offset:offset+50]
+            for offset in range(0, len(missing), 12):
+                batch = missing[offset:offset+12]
                 try:
                     fetched = self.call("quotes", [asdict(s) for s in batch])
                 except WorkerError as exc:
@@ -258,7 +264,7 @@ class Pipeline:
                 else:
                     retry = [security for security in batch if security.code not in fetched]
                 if retry and self.operations < self.max_operations:
-                    time.sleep(1)
+                    time.sleep(5)
                     try:
                         recovered = self.call("quotes", [asdict(s) for s in retry])
                     except Paused:
@@ -303,6 +309,12 @@ class Pipeline:
         saved.update(read(self.cache / "financial-cache.json", {}))
         progress_path = self.work / "financial-progress.json"
         progress = read(progress_path, {"done": [], "failures": {}})
+        rate_limits = progress.setdefault("rate_limits", {})
+        retry_at = progress.get("retry_at", 0)
+        if retry_at > time.time():
+            self.state["stages"]["financial"]["retry_at"] = retry_at
+            raise Paused("Yahoo Finance cooldown")
+        self.state["stages"]["financial"].pop("retry_at", None)
         hits = 0
         prepared, industries = [], {}
         self.progress("financial", pre["count"], len(progress["done"]), failures=len(progress["failures"]))
@@ -317,6 +329,14 @@ class Pipeline:
                 try:
                     data = self.acquire("financial", code)
                 except WorkerError as exc:
+                    attempts = rate_limits.get(code, 0)
+                    if str(exc) == YAHOO_RATE_LIMIT and attempts < len(FINANCIAL_BACKOFF_SECONDS):
+                        rate_limits[code] = attempts + 1
+                        retry_at = time.time() + FINANCIAL_BACKOFF_SECONDS[attempts]
+                        progress["retry_at"] = retry_at
+                        atomic_json(progress_path, progress)
+                        self.state["stages"]["financial"]["retry_at"] = retry_at
+                        raise Paused("Yahoo Finance cooldown") from None
                     progress["failures"][code] = {"reason": str(exc), "exit_code": exc.exit_code}
                 else:
                     if data and data.get("code") == code and data.get("fetched_at"):
