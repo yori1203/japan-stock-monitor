@@ -1,7 +1,7 @@
 {
-  "session": "evening",
-  "started_at": "2026-12-10T06:54:18.935909+09:00",
-  "completed_at": "2026-12-10T06:54:38.282742+09:00",
+  "session": "morning",
+  "started_at": "2026-12-10T20:29:38.439313+09:00",
+  "completed_at": "2026-12-10T20:54:31.751932+09:00",
   "complete": true,
   "expected": {
     "portfolio": [
@@ -26,19 +26,19 @@
     "4583"
   ],
   "top5": [
-    "6538",
     "7844",
     "1435",
+    "6535",
     "3679",
     "5955"
   ],
   "issues": [],
   "edinet_counts": {
-    "ok": 46,
-    "no_recent_filing": 4
+    "ok": 45,
+    "no_recent_filing": 5
   },
   "crosscheck_counts": {
-    "not_comparable": 233,
-    "unavailable": 43
+    "not_comparable": 228,
+    "unavailable": 42
   }
 }
