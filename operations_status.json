@@ -1,7 +1,7 @@
 {
-  "session": "evening",
-  "started_at": "2026-12-11T08:40:09.584000+09:00",
-  "completed_at": "2026-12-11T08:40:30.903034+09:00",
+  "session": "morning",
+  "started_at": "2026-12-11T21:15:13.873603+09:00",
+  "completed_at": "2026-12-11T21:33:27.034359+09:00",
   "complete": true,
   "expected": {
     "portfolio": [
@@ -29,8 +29,8 @@
     "7844",
     "1435",
     "6535",
-    "3679",
-    "5955"
+    "5955",
+    "3679"
   ],
   "issues": [],
   "edinet_counts": {
