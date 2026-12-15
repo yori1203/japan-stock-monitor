@@ -2,7 +2,7 @@
   "version": 1,
   "mode": "full",
   "input_hash": "e6e8e7692c0be6c08ebe972c6e258d102b228809c805fb5e8d6d4e1b62d00f41",
-  "started_at": "2026-12-15T02:59:35.122301+00:00",
+  "started_at": "2026-12-15T16:57:54.166817+00:00",
   "status": "completed",
   "warnings": [
     "TDnet公開情報の自動取得・保存に必要な利用許諾を未確認（無断転用・複製禁止）。取得は無効です。"
@@ -10,8 +10,8 @@
   "stages": {
     "universe": {
       "status": "cached",
-      "started_at": "2026-12-15T02:59:35.154157+00:00",
-      "completed_at": "2026-12-15T02:59:35.210206+00:00",
+      "started_at": "2026-12-15T16:57:54.193883+00:00",
+      "completed_at": "2026-12-15T16:57:54.238536+00:00",
       "input_count": 4450,
       "success_count": 4450,
       "failure_count": 0,
@@ -20,84 +20,84 @@
     },
     "preselection": {
       "status": "completed",
-      "started_at": "2026-12-15T02:59:35.220638+00:00",
-      "completed_at": "2026-12-15T02:59:40.488049+00:00",
+      "started_at": "2026-12-15T16:57:54.246957+00:00",
+      "completed_at": "2026-12-15T17:15:20.210553+00:00",
       "input_count": 3696,
       "success_count": 400,
       "failure_count": 0,
-      "cache_hits": 3673,
-      "output_hash": "857f5c5301a5164f6db9042f18e476b25782e849ddf8a24c1cc573f0008bb69b"
+      "cache_hits": 21,
+      "output_hash": "433a090c87755ee21b8238ac6e4f6005e7783ad0517a0ee66d6804bc11ef4390"
     },
     "financial": {
       "status": "completed",
-      "started_at": "2026-12-15T02:59:40.520221+00:00",
-      "completed_at": "2026-12-15T03:06:00.474551+00:00",
+      "started_at": "2026-12-15T17:15:20.236037+00:00",
+      "completed_at": "2026-12-15T17:15:37.092231+00:00",
       "input_count": 400,
       "success_count": 400,
       "failure_count": 0,
-      "cache_hits": 286,
+      "cache_hits": 394,
       "acquisition_errors": {},
-      "output_hash": "93819b581ccffd8a7549f64780a3e1e7ce37b6dfffbe0e017bf7042660823bde"
+      "output_hash": "afca0603c2867beefb0f6e5160b8223d9b7aacfb130a420e2cd4ad840544de84"
     },
     "edinet": {
-      "status": "partial",
-      "started_at": "2026-12-15T03:06:00.490610+00:00",
-      "completed_at": "2026-12-15T03:07:25.807466+00:00",
+      "status": "cached",
+      "started_at": "2026-12-15T17:15:37.105013+00:00",
+      "completed_at": "2026-12-15T17:15:37.421696+00:00",
       "input_count": 50,
       "success_count": 45,
       "failure_count": 0,
-      "cache_hits": 34,
-      "output_hash": "d39f4baa534f55f79ebb130eba301280fd3137acf6f197caad4ebbd79edc2b96"
+      "cache_hits": 50,
+      "output_hash": "4df7f452ddb231b3d2f862847a1259354e28a92cc5ece7c8b391dcd7825afc71"
     },
     "tdnet": {
       "status": "unavailable",
-      "started_at": "2026-12-15T03:07:25.838941+00:00",
-      "completed_at": "2026-12-15T03:07:25.881372+00:00",
+      "started_at": "2026-12-15T17:15:37.445552+00:00",
+      "completed_at": "2026-12-15T17:15:37.479437+00:00",
       "input_count": 400,
       "success_count": 0,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "962f191460d83f8558fe9b2dfcc4a0ed631fd3b2519098d5ec68c8798cf9081e"
+      "output_hash": "fe687b2d6377e0b4992a8db0751fa5e774e191bbe5dc78a1e5f645bf1205bd6b"
     },
     "portfolio": {
       "status": "cached",
-      "started_at": "2026-12-15T03:07:25.882678+00:00",
-      "completed_at": "2026-12-15T03:07:26.077484+00:00",
+      "started_at": "2026-12-15T17:15:37.480640+00:00",
+      "completed_at": "2026-12-15T17:15:37.631797+00:00",
       "input_count": 3,
       "success_count": 3,
       "failure_count": 0,
       "cache_hits": 3,
-      "output_hash": "9b62cf57fd3659e03c59544712f2559be6766d1509e8a2ad7a3c7fda2c5db2e1"
+      "output_hash": "0ee8969d1eb937e954686711895dc77a18c6f0c3884501a69c858c62c6b97f82"
     },
     "ranking": {
       "status": "completed",
-      "started_at": "2026-12-15T03:07:26.078373+00:00",
-      "completed_at": "2026-12-15T03:07:26.363439+00:00",
+      "started_at": "2026-12-15T17:15:37.632692+00:00",
+      "completed_at": "2026-12-15T17:15:37.853673+00:00",
       "input_count": 399,
       "success_count": 399,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "de9ea95e74836adea54e0ec60065ec6d064b69d5c491ee3e9b412e4bc4883120"
+      "output_hash": "dc80aaf2ec6d569094127269ae675304195bdfdd79e4d848c09e5de1a137a363"
     },
     "report": {
       "status": "completed",
-      "started_at": "2026-12-15T03:07:26.369318+00:00",
-      "completed_at": "2026-12-15T03:07:26.637370+00:00",
+      "started_at": "2026-12-15T17:15:37.858337+00:00",
+      "completed_at": "2026-12-15T17:15:38.068475+00:00",
       "input_count": 399,
       "success_count": 399,
       "failure_count": 0,
       "cache_hits": 0,
-      "output_hash": "4d41d3fd53040ef3990cf8f3547a445eeaf89521e643f457b62338f77b9bbcd6"
+      "output_hash": "19ce18172ba520ce35de598f32fa33fe45c6868039dd6d40151eeba92bb2b78a"
     }
   },
-  "elapsed_seconds": 43.947,
+  "elapsed_seconds": 37.06,
   "edinet_counts": {
-    "no_recent_filing": 5,
-    "ok": 45
+    "ok": 45,
+    "no_recent_filing": 5
   },
-  "edinet_reference_date": "2026-12-15",
+  "edinet_reference_date": "2026-09-05",
   "tdnet_status": "unavailable",
-  "assessment_at": "2026-12-15T03:07:26.058755+00:00",
+  "assessment_at": "2026-12-15T17:15:37.615993+00:00",
   "crosscheck_counts": {
     "not_comparable": 228,
     "unavailable": 42
