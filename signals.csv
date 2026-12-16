@@ -3088,3 +3088,5 @@ date,code,price,score,signal,confidence,rsi,session,data_as_of,category,priority
 2026-12-16 11:41,7267,1813.5,64,🟡 継続監視,低,57.4,evening,2026-12-16,discovery,normal,hold,Yahoo Finance (yfinance),20261216-evening
 2026-12-16 11:41,2914,5892.0,54,🟡 継続監視,低,63.2,evening,2026-12-16,discovery,normal,hold,Yahoo Finance (yfinance),20261216-evening
 2026-12-16 11:41,9433,2831.5,54,🟡 継続監視,低,54.2,evening,2026-12-16,discovery,normal,hold,Yahoo Finance (yfinance),20261216-evening
+2026-12-16 19:14,2914,5903.0,58,🟡 継続監視,低,63.7,morning,2026-12-16,discovery,normal,hold,Yahoo Finance (yfinance),20261216-morning
+2026-12-16 19:14,8035,8116.0,50,🟡 継続監視,低,52.8,morning,2026-12-16,discovery,normal,hold,Yahoo Finance (yfinance),20261216-morning
