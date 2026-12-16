@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:16:04.940639+00:00",
+  "generated_at": "2026-12-16T14:44:43.797700+00:00",
   "holdings": [
     {
       "code": "2586",
@@ -242,15 +242,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:43.920526+09:00",
           "newest": "2026-09-07T11:46:43.920526+09:00",
-          "reason": "最古データは100.3日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは100.3日前（許容7日）"
+          "reason": "最古データは100.5日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは100.5日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは350.8日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは350.8日前（許容180日）"
+          "reason": "最古データは351.0日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは351.0日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -294,18 +294,18 @@
         "eps": 11.48,
         "eps_growth_yoy": null,
         "book_value_per_share": 122.46,
-        "per": 15.304878,
-        "pbr": 1.4347541,
+        "per": 15.095819,
+        "pbr": 1.415156,
         "roe": 0.09751,
         "roa": 0.0242,
         "equity_ratio": 0.20820549805817518,
         "cash_and_equivalents": 3368146000000.0,
         "total_debt": 16919540000000.0,
         "free_cash_flow": -770542000000.0,
-        "market_cap": 14158680555520.0,
+        "market_cap": 13965278052352.0,
         "equity": 9727623000000.0,
         "total_assets": 46721259000000.0,
-        "dividend_yield": 3.11,
+        "dividend_yield": 3.08,
         "payout_ratio": 0.4661,
         "forward_revenue": null,
         "forward_eps": 14.55,
@@ -317,7 +317,7 @@
         "consecutive_loss_years": 0,
         "source": "Yahoo Finance (yfinance)",
         "period_end": "2026-03-31",
-        "fetched_at": "2026-12-09T14:35:31.454682+00:00",
+        "fetched_at": "2026-12-16T14:44:56.789712+00:00",
         "field_metadata": {
           "revenue": {
             "source_field": "Operating Revenue",
@@ -437,18 +437,18 @@
           "reason": "直近の確定営業日終値 2026-12-16 と一致"
         },
         "fundamentals": {
-          "status": "acceptable",
-          "oldest": "2026-12-09T14:35:31.454682+00:00",
-          "newest": "2026-12-09T14:35:31.454682+00:00",
-          "reason": "最古データは6.8日前（許容7日）",
+          "status": "fresh",
+          "oldest": "2026-12-16T14:44:56.789712+00:00",
+          "newest": "2026-12-16T14:44:56.789712+00:00",
+          "reason": "最古データは0.0日前（許容7日）",
           "warning": "なし"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2026-03-31T00:00:00+09:00",
           "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは260.8日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは260.8日前（許容180日）"
+          "reason": "最古データは261.0日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは261.0日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
