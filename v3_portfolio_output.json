@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:43:17.187447+00:00",
+  "generated_at": "2026-12-16T10:16:04.940639+00:00",
   "holdings": [
     {
       "code": "2586",
@@ -9,7 +9,7 @@
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
       "current_price": 37.0,
-      "price_date": "2026-12-15",
+      "price_date": "2026-12-16",
       "previous_close": null,
       "change_pct": null,
       "volume": null,
@@ -61,10 +61,10 @@
       "freshness": {
         "stock_price": {
           "status": "fresh",
-          "oldest": "2026-12-15",
-          "newest": "2026-12-15",
+          "oldest": "2026-12-16",
+          "newest": "2026-12-16",
           "warning": "なし",
-          "reason": "直近の確定営業日終値 2026-12-15 と一致"
+          "reason": "直近の確定営業日終値 2026-12-16 と一致"
         },
         "fundamentals": {
           "status": "unknown",
@@ -184,7 +184,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 52.58,
+      "ranking_equivalent_score": 52.82,
       "available_components": [
         "financial",
         "technical",
@@ -235,22 +235,22 @@
           "status": "stale",
           "oldest": "2026-09-07",
           "newest": "2026-09-07",
-          "warning": "必要な直近営業日終値 2026-12-15 に対し最古の株価基準日は 2026-09-07",
-          "reason": "必要な直近営業日終値 2026-12-15 に対し最古の株価基準日は 2026-09-07"
+          "warning": "必要な直近営業日終値 2026-12-16 に対し最古の株価基準日は 2026-09-07",
+          "reason": "必要な直近営業日終値 2026-12-16 に対し最古の株価基準日は 2026-09-07"
         },
         "fundamentals": {
           "status": "stale",
           "oldest": "2026-09-07T11:46:43.920526+09:00",
           "newest": "2026-09-07T11:46:43.920526+09:00",
-          "reason": "最古データは100.0日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは100.0日前（許容7日）"
+          "reason": "最古データは100.3日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは100.3日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは350.5日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは350.5日前（許容180日）"
+          "reason": "最古データは350.8日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは350.8日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -276,8 +276,8 @@
       "average_cost": null,
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
-      "current_price": 175.5,
-      "price_date": "2026-12-15",
+      "current_price": 173.3000030517578,
+      "price_date": "2026-12-16",
       "previous_close": null,
       "change_pct": null,
       "volume": null,
@@ -384,17 +384,17 @@
       "edinet_data": {},
       "unrealized_pnl": null,
       "unrealized_pnl_pct": null,
-      "portfolio_score": 46.53,
+      "portfolio_score": 45.28,
       "components": {
         "financial": 46.15,
         "technical": null,
-        "momentum": 58.18504584424269,
+        "momentum": 54.00236524710529,
         "edinet": null,
         "risk": 30.0,
         "event": null
       },
       "available_weight": 50,
-      "ranking_equivalent_score": 64.32,
+      "ranking_equivalent_score": 64.24,
       "available_components": [
         "financial",
         "momentum",
@@ -407,7 +407,7 @@
       ],
       "evaluation_reasons": [
         "weak_fcf",
-        "20営業日騰落率 4.09%"
+        "20営業日騰落率 2.00%"
       ],
       "action": "hold",
       "confidence": "low",
@@ -431,24 +431,24 @@
       "freshness": {
         "stock_price": {
           "status": "fresh",
-          "oldest": "2026-12-15",
-          "newest": "2026-12-15",
+          "oldest": "2026-12-16",
+          "newest": "2026-12-16",
           "warning": "なし",
-          "reason": "直近の確定営業日終値 2026-12-15 と一致"
+          "reason": "直近の確定営業日終値 2026-12-16 と一致"
         },
         "fundamentals": {
           "status": "acceptable",
           "oldest": "2026-12-09T14:35:31.454682+00:00",
           "newest": "2026-12-09T14:35:31.454682+00:00",
-          "reason": "最古データは6.5日前（許容7日）",
+          "reason": "最古データは6.8日前（許容7日）",
           "warning": "なし"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2026-03-31T00:00:00+09:00",
           "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは260.5日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは260.5日前（許容180日）"
+          "reason": "最古データは260.8日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは260.8日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
