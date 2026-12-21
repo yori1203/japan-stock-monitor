@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:30:13.323459+00:00",
+  "generated_at": "2026-12-21T02:30:56.919120+00:00",
   "holdings": [
     {
       "code": "2586",
@@ -184,7 +184,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 52.38,
+      "ranking_equivalent_score": 52.36,
       "available_components": [
         "financial",
         "technical",
@@ -242,15 +242,15 @@
           "status": "stale",
           "oldest": "2026-09-07T11:46:43.920526+09:00",
           "newest": "2026-09-07T11:46:43.920526+09:00",
-          "reason": "最古データは102.4日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは102.4日前（許容7日）"
+          "reason": "最古データは105.0日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは105.0日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは352.9日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは352.9日前（許容180日）"
+          "reason": "最古データは355.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは355.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -394,7 +394,7 @@
         "event": null
       },
       "available_weight": 50,
-      "ranking_equivalent_score": 64.31,
+      "ranking_equivalent_score": 64.3,
       "available_components": [
         "financial",
         "momentum",
@@ -437,18 +437,18 @@
           "reason": "直近の確定営業日終値 2026-12-18 と一致"
         },
         "fundamentals": {
-          "status": "fresh",
+          "status": "acceptable",
           "oldest": "2026-12-16T14:44:56.789712+00:00",
           "newest": "2026-12-16T14:44:56.789712+00:00",
-          "reason": "最古データは1.9日前（許容7日）",
+          "reason": "最古データは4.5日前（許容7日）",
           "warning": "なし"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2026-03-31T00:00:00+09:00",
           "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは262.9日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは262.9日前（許容180日）"
+          "reason": "最古データは265.5日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは265.5日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
