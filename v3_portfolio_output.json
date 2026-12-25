@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:19:23.392356+00:00",
+  "generated_at": "2026-12-25T10:58:04.316191+00:00",
   "holdings": [
     {
       "code": "2586",
@@ -9,7 +9,7 @@
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
       "current_price": 44.0,
-      "price_date": "2026-12-24",
+      "price_date": "2026-12-25",
       "previous_close": null,
       "change_pct": null,
       "volume": null,
@@ -18,11 +18,11 @@
       "edinet_data": {},
       "unrealized_pnl": null,
       "unrealized_pnl_pct": null,
-      "portfolio_score": 94.44,
+      "portfolio_score": 81.58,
       "components": {
         "financial": null,
         "technical": null,
-        "momentum": 94.44444444444446,
+        "momentum": 81.57894736842107,
         "edinet": null,
         "risk": null,
         "event": null
@@ -40,7 +40,7 @@
         "event"
       ],
       "evaluation_reasons": [
-        "20営業日騰落率 22.22%"
+        "20営業日騰落率 15.79%"
       ],
       "action": "buy_more",
       "confidence": "low",
@@ -63,10 +63,10 @@
       "freshness": {
         "stock_price": {
           "status": "fresh",
-          "oldest": "2026-12-24",
-          "newest": "2026-12-24",
+          "oldest": "2026-12-25",
+          "newest": "2026-12-25",
           "warning": "なし",
-          "reason": "直近の確定営業日終値 2026-12-24 と一致"
+          "reason": "直近の確定営業日終値 2026-12-25 と一致"
         },
         "fundamentals": {
           "status": "unknown",
@@ -186,7 +186,7 @@
         "event": null
       },
       "available_weight": 75,
-      "ranking_equivalent_score": 52.37,
+      "ranking_equivalent_score": 52.26,
       "available_components": [
         "financial",
         "technical",
@@ -237,22 +237,22 @@
           "status": "stale",
           "oldest": "2026-09-07",
           "newest": "2026-09-07",
-          "warning": "必要な直近営業日終値 2026-12-24 に対し最古の株価基準日は 2026-09-07",
-          "reason": "必要な直近営業日終値 2026-12-24 に対し最古の株価基準日は 2026-09-07"
+          "warning": "必要な直近営業日終値 2026-12-25 に対し最古の株価基準日は 2026-09-07",
+          "reason": "必要な直近営業日終値 2026-12-25 に対し最古の株価基準日は 2026-09-07"
         },
         "fundamentals": {
           "status": "stale",
           "oldest": "2026-09-07T11:46:43.920526+09:00",
           "newest": "2026-09-07T11:46:43.920526+09:00",
-          "reason": "最古データは109.0日前（許容7日）",
-          "warning": "古いデータを含む: 最古データは109.0日前（許容7日）"
+          "reason": "最古データは109.4日前（許容7日）",
+          "warning": "古いデータを含む: 最古データは109.4日前（許容7日）"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2025-12-31T00:00:00+09:00",
           "newest": "2025-12-31T00:00:00+09:00",
-          "reason": "最古データは359.5日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは359.5日前（許容180日）"
+          "reason": "最古データは359.8日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは359.8日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
@@ -278,8 +278,8 @@
       "average_cost": null,
       "purchase_price_status": "missing",
       "cost_basis_status": "missing",
-      "current_price": 180.60000610351562,
-      "price_date": "2026-12-24",
+      "current_price": 182.5,
+      "price_date": "2026-12-25",
       "previous_close": null,
       "change_pct": null,
       "volume": null,
@@ -386,17 +386,17 @@
       "edinet_data": {},
       "unrealized_pnl": null,
       "unrealized_pnl_pct": null,
-      "portfolio_score": 48.35,
+      "portfolio_score": 49.25,
       "components": {
         "financial": 46.69,
         "technical": null,
-        "momentum": 63.34908782996682,
+        "momentum": 66.36040699632227,
         "edinet": null,
         "risk": 30.0,
         "event": null
       },
       "available_weight": 50,
-      "ranking_equivalent_score": 64.71,
+      "ranking_equivalent_score": 64.81,
       "available_components": [
         "financial",
         "momentum",
@@ -409,7 +409,7 @@
       ],
       "evaluation_reasons": [
         "weak_fcf",
-        "20営業日騰落率 6.67%"
+        "20営業日騰落率 8.18%"
       ],
       "action": "hold",
       "confidence": "low",
@@ -433,24 +433,24 @@
       "freshness": {
         "stock_price": {
           "status": "fresh",
-          "oldest": "2026-12-24",
-          "newest": "2026-12-24",
+          "oldest": "2026-12-25",
+          "newest": "2026-12-25",
           "warning": "なし",
-          "reason": "直近の確定営業日終値 2026-12-24 と一致"
+          "reason": "直近の確定営業日終値 2026-12-25 と一致"
         },
         "fundamentals": {
           "status": "fresh",
           "oldest": "2026-12-24T03:38:39.443335+00:00",
           "newest": "2026-12-24T03:38:39.443335+00:00",
-          "reason": "最古データは1.0日前（許容7日）",
+          "reason": "最古データは1.3日前（許容7日）",
           "warning": "なし"
         },
         "fundamentals_period": {
           "status": "stale",
           "oldest": "2026-03-31T00:00:00+09:00",
           "newest": "2026-03-31T00:00:00+09:00",
-          "reason": "最古データは269.5日前（許容180日）",
-          "warning": "古いデータを含む: 最古データは269.5日前（許容180日）"
+          "reason": "最古データは269.8日前（許容180日）",
+          "warning": "古いデータを含む: 最古データは269.8日前（許容180日）"
         },
         "EDINET": {
           "status": "unknown",
