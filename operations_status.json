@@ -1,7 +1,7 @@
 {
-  "session": "morning",
-  "started_at": "2026-12-29T13:49:53.337221+09:00",
-  "completed_at": "2026-12-29T13:54:07.657366+09:00",
+  "session": "noon",
+  "started_at": "2026-12-29T20:29:20.491816+09:00",
+  "completed_at": "2026-12-29T20:49:21.099531+09:00",
   "complete": true,
   "expected": {
     "portfolio": [
@@ -27,8 +27,8 @@
   ],
   "top5": [
     "1435",
-    "7844",
     "3939",
+    "7844",
     "7610",
     "4765"
   ],
@@ -38,7 +38,7 @@
     "no_recent_filing": 6
   },
   "crosscheck_counts": {
-    "not_comparable": 220,
-    "unavailable": 44
+    "not_comparable": 222,
+    "unavailable": 42
   }
 }
