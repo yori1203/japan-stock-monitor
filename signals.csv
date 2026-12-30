@@ -3486,3 +3486,4 @@ date,code,price,score,signal,confidence,rsi,session,data_as_of,category,priority
 2026-12-30 19:59,6758,4284.0,94,🟢 強い買い候補,高,64.0,noon,2026-12-30,discovery,normal,buy,Yahoo Finance (yfinance),20261230-noon
 2026-12-30 19:59,7203,3627.0,86,🟢 強い買い候補,高,67.3,noon,2026-12-30,discovery,normal,buy,Yahoo Finance (yfinance),20261230-noon
 2026-12-30 19:59,1605,3418.0,78,🟢 買い・買い増し候補,中,48.1,noon,2026-12-30,discovery,normal,add,Yahoo Finance (yfinance),20261230-noon
+2026-12-30 23:45,6758,4284.0,94,🟢 強い買い候補,高,64.0,evening,2026-12-30,discovery,normal,buy,Yahoo Finance (yfinance),20261230-evening
